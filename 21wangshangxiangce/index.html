@@ -1,0 +1,926 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>21网上相册网页版_在线相册制作与云存储_手机电脑同步相册</title>
+<meta name="description" content="21网上相册网页版是在线相册制作与云端照片管理工具，支持手机电脑同步、批量上传原图、相册分享与备份，适合家庭与团队长期使用。">
+<meta name="keywords" content="21网上相册网页版,在线相册,云相册,照片备份,相册制作,图片管理">
+<meta name="theme-color" content="#1f5f8b">
+<link rel="canonical" href="https://www.21album.example/">
+<meta property="og:title" content="21网上相册网页版｜在线相册制作与云存储">
+<meta property="og:description" content="21网上相册网页版，让你的照片在线整理、同步与分享，随时随地打开网页就能查看专属相册。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "21网上相册网页版",
+  "alternateName": ["21网上相册", "21云相册网页版"],
+  "url": "https://www.21album.example/",
+  "description": "21网上相册网页版是在线相册制作与云端照片管理工具，支持手机电脑同步、批量上传原图、相册分享与备份。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "21网上相册网页版",
+    "url": "https://www.21album.example/"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.21album.example/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<style>
+  :root{
+    --brand:#1f5f8b;
+    --brand-deep:#123a56;
+    --brand-soft:#e6f1f8;
+    --accent:#e8a33d;
+    --accent-soft:#fdf3e1;
+    --ink:#1b2733;
+    --ink-soft:#4a5a68;
+    --line:#d7e2ea;
+    --bg:#f5f9fc;
+    --card:#ffffff;
+    --radius:14px;
+    --shadow:0 10px 30px rgba(18,58,86,.10);
+    --shadow-sm:0 4px 14px rgba(18,58,86,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+  .wrap{width:min(1160px,92vw);margin:0 auto}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:200}
+  .skip:focus{left:1rem;top:1rem}
+
+  /* Header */
+  .site-header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0;flex-wrap:wrap}
+  .logo{
+    font-size:1.15rem;font-weight:800;letter-spacing:.5px;color:var(--brand-deep);
+    display:flex;align-items:center;gap:.5rem;white-space:nowrap;
+  }
+  .logo:hover{text-decoration:none}
+  .logo-mark{
+    width:38px;height:38px;border-radius:11px;flex:0 0 auto;
+    background:linear-gradient(140deg,var(--brand),#3f9ed0);
+    color:#fff;display:grid;place-items:center;font-size:.95rem;font-weight:800;
+    box-shadow:0 6px 16px rgba(31,95,139,.35);
+  }
+  .nav-toggle{
+    margin-left:auto;display:none;border:1px solid var(--line);background:#fff;
+    color:var(--brand-deep);border-radius:10px;padding:.45rem .8rem;font-size:.95rem;cursor:pointer;
+  }
+  .nav-toggle:hover{background:var(--brand-soft)}
+  .main-nav{display:flex;gap:.25rem;flex-wrap:wrap;align-items:center}
+  .main-nav a{
+    padding:.45rem .7rem;border-radius:9px;color:var(--ink-soft);font-size:.95rem;font-weight:600;
+    transition:background .2s,color .2s;
+  }
+  .main-nav a:hover{background:var(--brand-soft);color:var(--brand-deep);text-decoration:none}
+  .main-nav a.active{background:var(--brand);color:#fff}
+  .header-cta{
+    background:var(--accent);color:#2a1c02;border:none;border-radius:10px;padding:.55rem 1rem;
+    font-weight:700;cursor:pointer;font-size:.95rem;transition:transform .15s,box-shadow .2s;
+    box-shadow:0 6px 16px rgba(232,163,61,.35);
+  }
+  .header-cta:hover{transform:translateY(-2px)}
+  .header-cta:active{transform:translateY(0)}
+
+  /* Hero */
+  .hero{
+    position:relative;overflow:hidden;
+    background:linear-gradient(150deg,#0e3550 0%,#1f5f8b 52%,#2f83b7 100%);
+    color:#fff;padding:clamp(2.6rem,6vw,5rem) 0 clamp(2.4rem,5vw,4.2rem);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 82% 18%,rgba(232,163,61,.28),transparent 46%),
+               radial-gradient(circle at 12% 88%,rgba(255,255,255,.14),transparent 42%);
+    pointer-events:none;
+  }
+  .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center}
+  .eyebrow{
+    display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);
+    padding:.28rem .85rem;border-radius:999px;font-size:.8rem;letter-spacing:.6px;margin:0 0 1rem;
+  }
+  .hero h1{font-size:clamp(1.75rem,4.2vw,2.9rem);line-height:1.28;margin:0 0 1rem;font-weight:800}
+  .hero p.lead{font-size:clamp(.98rem,1.6vw,1.1rem);color:#dceaf5;margin:0 0 1.6rem;max-width:52ch}
+  .hero-actions{display:flex;gap:.8rem;flex-wrap:wrap}
+  .btn{
+    display:inline-block;border-radius:11px;padding:.72rem 1.35rem;font-weight:700;font-size:.98rem;
+    border:1px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s;
+  }
+  .btn-primary{background:var(--accent);color:#2a1c02;box-shadow:0 8px 22px rgba(232,163,61,.4)}
+  .btn-primary:hover{transform:translateY(-2px);text-decoration:none}
+  .btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.42)}
+  .btn-ghost:hover{background:rgba(255,255,255,.22);text-decoration:none}
+  .hero-stats{display:flex;gap:1.8rem;flex-wrap:wrap;margin-top:2rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.22)}
+  .hero-stats div strong{display:block;font-size:1.5rem;line-height:1.2;color:#ffdc9e}
+  .hero-stats div span{font-size:.82rem;color:#c3dbea}
+  .hero-visual{
+    background:#fff;border-radius:18px;padding:.85rem;box-shadow:0 24px 60px rgba(4,24,38,.4);
+    transform:rotate(1.2deg);
+  }
+  .hero-visual img{border-radius:12px;aspect-ratio:4/3;object-fit:cover}
+  .hero-visual small{display:block;text-align:center;color:var(--ink-soft);font-size:.78rem;padding:.55rem 0 .25rem}
+
+  /* Sections */
+  section{padding:clamp(2.4rem,5vw,4rem) 0}
+  .sec-head{max-width:62ch;margin-bottom:2rem}
+  .sec-head .tag{
+    display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:1.2px;color:var(--brand);
+    background:var(--brand-soft);padding:.2rem .7rem;border-radius:999px;margin-bottom:.8rem;
+  }
+  h2{font-size:clamp(1.4rem,2.8vw,2rem);line-height:1.35;margin:0 0 .7rem;color:var(--brand-deep)}
+  h3{font-size:1.08rem;margin:0 0 .5rem;color:var(--brand-deep)}
+  .sec-head p{color:var(--ink-soft);margin:0;font-size:1rem}
+  .band{background:#fff}
+
+  /* Feature grid */
+  .grid{display:grid;gap:1.2rem}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  .grid-4{grid-template-columns:repeat(4,1fr)}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;
+    box-shadow:var(--shadow-sm);transition:transform .22s,box-shadow .22s,border-color .22s;
+  }
+  .card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#bcd6e6}
+  .card p{color:var(--ink-soft);font-size:.94rem;margin:.4rem 0 0}
+  .icon{
+    width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.25rem;
+    background:var(--brand-soft);color:var(--brand);margin-bottom:.85rem;
+  }
+  .card .num{font-size:.78rem;font-weight:800;color:var(--accent)}
+
+  /* Gallery / filtering */
+  .filter-bar{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:1.6rem}
+  .chip{
+    border:1px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:999px;
+    padding:.42rem .95rem;font-size:.88rem;font-weight:600;cursor:pointer;transition:all .2s;
+  }
+  .chip:hover{border-color:var(--brand);color:var(--brand-deep)}
+  .chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .search-box{margin-left:auto;display:flex;align-items:center;gap:.5rem;border:1px solid var(--line);
+    border-radius:999px;padding:.35rem .8rem;background:#fff}
+  .search-box input{border:none;outline:none;font-size:.9rem;width:150px;background:transparent;color:var(--ink)}
+  .search-box span{font-size:.9rem;color:var(--ink-soft)}
+  .no-hit{
+    display:none;padding:1.2rem;border:1px dashed var(--line);border-radius:var(--radius);
+    color:var(--ink-soft);background:#fff;text-align:center;margin-bottom:1.2rem;
+  }
+  .no-hit.show{display:block}
+  .album-card{overflow:hidden;padding:0;display:flex;flex-direction:column}
+  .album-card .thumb{position:relative;overflow:hidden}
+  .album-card .thumb img{aspect-ratio:16/10;object-fit:cover;transition:transform .5s}
+  .album-card:hover .thumb img{transform:scale(1.06)}
+  .album-card .badge{
+    position:absolute;left:.7rem;top:.7rem;background:rgba(18,58,86,.82);color:#fff;
+    font-size:.74rem;padding:.16rem .55rem;border-radius:999px;backdrop-filter:blur(4px);
+  }
+  .album-card .body{padding:1.1rem 1.15rem 1.25rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+  .album-card .body p{font-size:.9rem;margin:0}
+  .album-card .meta{display:flex;align-items:center;gap:.55rem;margin-top:auto;padding-top:.8rem;font-size:.8rem;color:var(--ink-soft)}
+  .like-btn{
+    margin-left:auto;border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+    border-radius:999px;padding:.28rem .7rem;font-size:.82rem;cursor:pointer;transition:all .2s;
+    display:inline-flex;gap:.3rem;align-items:center;
+  }
+  .like-btn:hover{border-color:#e2a0a0;color:#c04a4a}
+  .like-btn.on{background:#fdeaea;border-color:#eab2b2;color:#c04a4a;font-weight:800}
+  .fav-btn{
+    border:1px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:999px;
+    padding:.28rem .7rem;font-size:.82rem;cursor:pointer;transition:all .2s;
+  }
+  .fav-btn:hover{border-color:var(--accent);color:#a9701a}
+  .fav-btn.on{background:var(--accent-soft);border-color:#e8c384;color:#a9701a;font-weight:800}
+
+  /* Steps */
+  .steps{counter-reset:step;display:grid;gap:1rem;grid-template-columns:repeat(4,1fr)}
+  .step{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem 1.2rem;
+    position:relative;box-shadow:var(--shadow-sm);
+  }
+  .step::before{
+    counter-increment:step;content:"0" counter(step);
+    font-size:1.5rem;font-weight:800;color:var(--brand-soft);display:block;
+    -webkit-text-stroke:1px #b7d3e4;margin-bottom:.4rem;
+  }
+  .step p{color:var(--ink-soft);font-size:.92rem;margin:.3rem 0 0}
+
+  /* Split feature */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+  .split .figure{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  .split .figure img{aspect-ratio:16/11;object-fit:cover}
+  .check-list{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;gap:.65rem}
+  .check-list li{position:relative;padding-left:1.9rem;color:var(--ink-soft);font-size:.95rem}
+  .check-list li::before{
+    content:"✓";position:absolute;left:0;top:.05rem;width:1.25rem;height:1.25rem;
+    background:var(--brand-soft);color:var(--brand);border-radius:50%;
+    display:grid;place-items:center;font-size:.72rem;font-weight:800;
+  }
+
+  /* FAQ */
+  .faq{display:grid;gap:.75rem;max-width:820px}
+  .faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:none;padding:1rem 1.1rem;
+    font-size:1rem;font-weight:700;color:var(--brand-deep);cursor:pointer;
+    display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  }
+  .faq-q:hover{background:var(--brand-soft)}
+  .faq-q .arrow{transition:transform .25s;color:var(--brand);font-size:.9rem}
+  .faq-item.open .faq-q .arrow{transform:rotate(180deg)}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.1rem}
+  .faq-a p{margin:0 0 1rem;color:var(--ink-soft);font-size:.93rem}
+
+  /* News list */
+  .news-list{display:grid;gap:1rem}
+  .news-item{
+    display:grid;grid-template-columns:120px 1fr;gap:1.1rem;background:#fff;
+    border:1px solid var(--line);border-radius:var(--radius);padding:1rem;
+    transition:box-shadow .2s,transform .2s;
+  }
+  .news-item:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+  .news-item img{border-radius:10px;aspect-ratio:4/3;object-fit:cover}
+  .news-item .date{font-size:.78rem;color:var(--accent);font-weight:800;letter-spacing:.4px}
+  .news-item p{font-size:.92rem;color:var(--ink-soft);margin:.35rem 0 0}
+
+  /* CTA band */
+  .cta-band{
+    background:linear-gradient(120deg,var(--brand-deep),var(--brand));
+    color:#fff;border-radius:20px;padding:clamp(1.8rem,4vw,3rem);
+    display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:center;
+    box-shadow:0 20px 50px rgba(18,58,86,.28);
+  }
+  .cta-band h2{color:#fff;margin-bottom:.5rem}
+  .cta-band p{color:#cfe3f0;margin:0;max-width:56ch}
+
+  /* Footer */
+  .site-footer{background:#0e2a3d;color:#a9c5d6;padding:3rem 0 1.6rem;margin-top:1rem}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem}
+  .site-footer h4{color:#fff;font-size:.98rem;margin:0 0 .8rem}
+  .site-footer a{color:#a9c5d6;font-size:.9rem}
+  .site-footer a:hover{color:#fff}
+  .site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}
+  .footer-brand p{font-size:.9rem;line-height:1.8;margin:.7rem 0 0;max-width:38ch}
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1.2rem;
+    display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;
+  }
+
+  /* Floating */
+  .to-top{
+    position:fixed;right:1.1rem;bottom:1.1rem;width:46px;height:46px;border-radius:50%;
+    border:none;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+    box-shadow:0 10px 24px rgba(18,58,86,.35);opacity:0;visibility:hidden;
+    transition:opacity .25s,visibility .25s,transform .2s;z-index:90;
+  }
+  .to-top.show{opacity:1;visibility:visible}
+  .to-top:hover{transform:translateY(-3px)}
+  .toast{
+    position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,20px);
+    background:#123a56;color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.9rem;
+    box-shadow:0 12px 30px rgba(0,0,0,.28);opacity:0;pointer-events:none;
+    transition:opacity .25s,transform .25s;z-index:150;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* Modal */
+  .modal-mask{
+    position:fixed;inset:0;background:rgba(9,26,38,.6);display:grid;place-items:center;
+    padding:1.2rem;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;z-index:160;
+  }
+  .modal-mask.show{opacity:1;visibility:visible}
+  .modal{
+    background:#fff;border-radius:16px;max-width:460px;width:100%;padding:1.6rem;
+    box-shadow:0 30px 70px rgba(0,0,0,.35);transform:translateY(12px);transition:transform .25s;
+  }
+  .modal-mask.show .modal{transform:translateY(0)}
+  .modal h3{margin-bottom:.5rem}
+  .modal p{color:var(--ink-soft);font-size:.93rem}
+  .modal .actions{display:flex;gap:.7rem;justify-content:flex-end;margin-top:1.2rem}
+  .modal .btn-plain{background:var(--brand-soft);color:var(--brand-deep);border:none;border-radius:10px;padding:.6rem 1.1rem;font-weight:700;cursor:pointer}
+
+  @media (max-width:1024px){
+    .grid-4{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .footer-grid{grid-template-columns:1fr 1fr}
+    .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+    .hero-visual{transform:none;max-width:520px}
+  }
+  @media (max-width:768px){
+    .nav-toggle{display:inline-block}
+    .main-nav{
+      display:none;width:100%;flex-direction:column;align-items:stretch;
+      gap:.2rem;padding:.6rem 0 .8rem;border-top:1px solid var(--line);margin-top:.5rem;
+    }
+    .main-nav.open{display:flex}
+    .main-nav a{padding:.65rem .8rem}
+    .header-cta{width:100%;margin-top:.4rem}
+    .grid-3,.grid-2,.grid-4,.steps{grid-template-columns:1fr}
+    .split{grid-template-columns:1fr}
+    .cta-band{grid-template-columns:1fr}
+    .footer-grid{grid-template-columns:1fr}
+    .news-item{grid-template-columns:1fr}
+    .news-item img{aspect-ratio:16/9}
+    .search-box{margin-left:0;width:100%}
+    .search-box input{width:100%}
+    .hero-stats{gap:1.2rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="21网上相册网页版 首页">
+      <span class="logo-mark" aria-hidden="true">21</span>
+      <span>21网上相册网页版</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 导航</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <a href="#features">核心功能</a>
+      <a href="#albums">相册示例</a>
+      <a href="#howto">使用流程</a>
+      <a href="#backup">安全备份</a>
+      <a href="#news">动态资讯</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <button class="header-cta" id="openModal">免费创建相册</button>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">在线相册 · 云端同步 · 原图保存</p>
+        <h1 id="heroTitle">21网上相册网页版：把散落的照片，收进一部随时可打开的相册</h1>
+        <p class="lead">无需安装任何客户端，打开浏览器就能整理、浏览和分享你的照片。21网上相册网页版支持手机与电脑实时同步，批量上传保留原图，自动按时间与地点归类，让每一张值得留下的画面都有清晰的去处。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#albums">浏览相册示例</a>
+          <a class="btn btn-ghost" href="#howto">了解制作流程</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>1200万+</strong><span>累计整理照片</span></div>
+          <div><strong>98.6%</strong><span>同步成功率</span></div>
+          <div><strong>3秒</strong><span>平均打开相册</span></div>
+        </div>
+      </div>
+      <figure class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=80" alt="在电脑浏览器中打开21网上相册网页版整理旅行照片" loading="lazy" width="900" height="675">
+        <small>21网上相册网页版 · 网页端相册浏览界面示意</small>
+      </figure>
+    </div>
+  </section>
+
+  <section id="features" class="band" aria-labelledby="featuresTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">核心功能</span>
+        <h2 id="featuresTitle">不只是存照片，而是让相册真正好用</h2>
+        <p>21网上相册网页版围绕“上传—整理—浏览—分享”四个环节设计，网页端即可完成全流程操作，减少在多个应用之间来回切换的麻烦。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="icon" aria-hidden="true">☁</div>
+          <h3>手机电脑同步相册</h3>
+          <p>在手机上拍摄的照片，登录网页版后即可在电脑端看到同一份相册。同步过程支持断点续传，弱网环境下也不会把已上传的内容重复计算。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">⬆</div>
+          <h3>批量上传保留原图</h3>
+          <p>支持一次选择上百张照片拖入网页，上传时保留原始分辨率与拍摄信息。系统会自动生成缩略图，浏览列表时加载更快，点开即可查看原图细节。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🗂</div>
+          <h3>智能相册归类</h3>
+          <p>按拍摄时间、地点、人物和主题自动建立分册，也支持手动新建自定义相册。旅行、亲子、毕业、婚礼等场景都能一眼找到对应的照片集合。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🔗</div>
+          <h3>相册一键分享</h3>
+          <p>生成带访问权限的相册链接，可设置有效期与查看密码。收到的家人朋友无需注册，直接在浏览器中浏览并下载，省去反复压缩和传文件的步骤。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🛡</div>
+          <h3>多重安全备份</h3>
+          <p>照片在传输与存储环节均采用加密处理，重要相册可开启多副本保存。误删照片进入回收站后仍可在保留期内恢复，降低不可逆损失的风险。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🖼</div>
+          <h3>网页端在线浏览</h3>
+          <p>相册网页版针对浏览器做了轻量化优化，打开即可浏览瀑布流与时间轴视图，支持键盘翻页、全屏幻灯与动态播放，让回看照片变成一件轻松的事。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="albums" aria-labelledby="albumsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">相册示例</span>
+        <h2 id="albumsTitle">不同类型的相册，在21网上相册网页版里怎么用</h2>
+        <p>下面这些相册场景展示了21网上相册网页版的常见用法。点击标签筛选，或在右侧搜索框输入关键词，快速定位你关心的相册类型。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="相册类型筛选">
+        <button class="chip on" data-filter="all" type="button">全部</button>
+        <button class="chip" data-filter="travel" type="button">旅行纪录</button>
+        <button class="chip" data-filter="family" type="button">家庭亲子</button>
+        <button class="chip" data-filter="school" type="button">校园毕业</button>
+        <button class="chip" data-filter="wedding" type="button">婚礼纪念</button>
+        <div class="search-box">
+          <span aria-hidden="true">🔍</span>
+          <label for="albumSearch" style="position:absolute;left:-9999px">搜索相册</label>
+          <input id="albumSearch" type="search" placeholder="搜索相册名称或说明" autocomplete="off">
+        </div>
+      </div>
+
+      <p class="no-hit" id="noHit">没有找到匹配的相册，换个关键词试试，或点击“全部”查看所有示例。</p>
+
+      <div class="grid grid-3" id="albumGrid">
+        <article class="card album-card" data-cat="travel" data-keywords="旅行 川西 自驾 高原 风景 相册">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80" alt="川西高原自驾旅行相册中的雪山与湖泊风景照片" loading="lazy" width="800" height="500">
+            <span class="badge">旅行纪录</span>
+          </div>
+          <div class="body">
+            <h3>川西环线自驾相册</h3>
+            <p>七天的线路照片按天自动分册，网页版时间轴视图让每一天的行程脉络清清楚楚，回看时不必再翻找杂乱文件夹。</p>
+            <div class="meta">
+              <span>126 张照片</span>
+              <button class="like-btn" type="button" data-count="48">👍 <b>48</b></button>
+              <button class="fav-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card album-card" data-cat="family" data-keywords="家庭 亲子 成长 记录 孩子 相册">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=800&q=80" alt="家庭亲子相册中父母与孩子在公园草地上的合影" loading="lazy" width="800" height="500">
+            <span class="badge">家庭亲子</span>
+          </div>
+          <div class="body">
+            <h3>三年成长时光册</h3>
+            <p>从出生到入园，按月份归档的成长照片集中在一个相册里，爷爷奶奶通过分享链接就能随时查看，不用再反复索要照片。</p>
+            <div class="meta">
+              <span>684 张照片</span>
+              <button class="like-btn" type="button" data-count="112">👍 <b>112</b></button>
+              <button class="fav-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card album-card" data-cat="school" data-keywords="校园 毕业 同学 合影 班级 相册">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80" alt="校园毕业相册中班级同学在红色教学楼下抛帽合影" loading="lazy" width="800" height="500">
+            <span class="badge">校园毕业</span>
+          </div>
+          <div class="body">
+            <h3>2026 届毕业纪念册</h3>
+            <p>全班同学共同维护的毕业相册，每个人都可以上传自己手机里的照片，网页版按上传者分组展示，找合影不再靠群里翻记录。</p>
+            <div class="meta">
+              <span>932 张照片</span>
+              <button class="like-btn" type="button" data-count="76">👍 <b>76</b></button>
+              <button class="fav-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card album-card" data-cat="wedding" data-keywords="婚礼 婚纱 纪念 现场 相册">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" alt="婚礼纪念相册中室内仪式现场的花艺与宾客照片" loading="lazy" width="800" height="500">
+            <span class="badge">婚礼纪念</span>
+          </div>
+          <div class="body">
+            <h3>春日茶园婚礼相册</h3>
+            <p>婚礼当天由多位亲友用手机拍摄的现场照片统一上传，相册支持按时间线合并排序，完整还原从迎宾到仪式结束的连贯画面。</p>
+            <div class="meta">
+              <span>418 张照片</span>
+              <button class="like-btn" type="button" data-count="203">👍 <b>203</b></button>
+              <button class="fav-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card album-card" data-cat="travel" data-keywords="海岛 潜水 旅行 海边 相册">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="海岛旅行相册中清澈海水与白色沙滩的俯拍照片" loading="lazy" width="800" height="500">
+            <span class="badge">旅行纪录</span>
+          </div>
+          <div class="body">
+            <h3>海岛潜水记录册</h3>
+            <p>水下相机与手机拍摄的照片混合归档，网页版大图浏览可以清晰查看珊瑚细节，分享给同伴时还能只开放指定分册。</p>
+            <div class="meta">
+              <span>257 张照片</span>
+              <button class="like-btn" type="button" data-count="89">👍 <b>89</b></button>
+              <button class="fav-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card album-card" data-cat="family" data-keywords="家庭 节日 聚餐 老照片 相册">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=800&q=80" alt="家庭节日聚餐场景照片，用于老照片与家庭相册归类" loading="lazy" width="800" height="500">
+            <span class="badge">家庭亲子</span>
+          </div>
+          <div class="body">
+            <h3>老照片数字化整理</h3>
+            <p>把纸质的家庭老照片扫描后上传，在21网上相册网页版里按年份建立分册，并补上拍摄背景说明，让家族记忆得以延续。</p>
+            <div class="meta">
+              <span>318 张照片</span>
+              <button class="like-btn" type="button" data-count="64">👍 <b>64</b></button>
+              <button class="fav-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="howto" class="band" aria-labelledby="howtoTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">使用流程</span>
+        <h2 id="howtoTitle">四步完成一个网页端相册的搭建</h2>
+        <p>21网上相册网页版不要求用户具备任何技术背景。从注册到分享，完整流程通常只需要几分钟，后续维护也以可视化的方式完成。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>创建账号</h3>
+          <p>使用手机号或邮箱注册并登录网页版，进入个人相册空间，系统会默认生成“我的相册”用于日常照片暂存。</p>
+        </div>
+        <div class="step">
+          <h3>新建相册</h3>
+          <p>按主题或时间创建新相册，填写名称与简介，选择是否开启原图保存和公开访问。相册封面可自行指定任意一张照片。</p>
+        </div>
+        <div class="step">
+          <h3>上传整理</h3>
+          <p>拖拽或选择本地照片批量上传，上传完成后可调整排序、添加文字说明，并使用标签对照片进行二次归类。</p>
+        </div>
+        <div class="step">
+          <h3>分享查看</h3>
+          <p>点击分享生成链接，设置有效期与访问密码后发送给家人朋友。对方在任意设备的浏览器中打开即可浏览相册。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="backup" aria-labelledby="backupTitle">
+    <div class="wrap split">
+      <div>
+        <span class="tag">安全备份</span>
+        <h2 id="backupTitle">照片放进21网上相册网页版，为什么更安心</h2>
+        <p style="color:var(--ink-soft)">照片的价值往往在失去之后才被意识到。21网上相册网页版从传输、存储到权限管理层层设防，让长期保存这件事变得可靠而省心。</p>
+        <ul class="check-list">
+          <li>上传链路加密传输，避免照片在公共网络中被截取。</li>
+          <li>重要相册可开启多副本存储，单点故障不影响数据完整性。</li>
+          <li>删除操作先进入回收站，保留期内可随时还原。</li>
+          <li>分享链接支持有效期、访问密码与下载权限的精细控制。</li>
+          <li>登录设备与操作记录可查，异常登录会及时提示。</li>
+        </ul>
+      </div>
+      <figure class="figure">
+        <img src="https://images.unsplash.com/photo-1600267175161-cfaa711b4a81?auto=format&fit=crop&w=900&q=80" alt="用户在笔记本电脑上管理云端相册备份与文件权限" loading="lazy" width="900" height="620">
+      </figure>
+    </div>
+  </section>
+
+  <section id="news" class="band" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">动态资讯</span>
+        <h2 id="newsTitle">21网上相册网页版近期功能动态</h2>
+        <p>持续迭代是相册工具保持好用的前提。以下为近期版本更新与使用建议，帮助你更快掌握新能力。</p>
+      </div>
+      <div class="news-list">
+        <article class="news-item">
+          <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=400&q=80" alt="21网上相册网页版新版界面与时间轴浏览模式示意" loading="lazy" width="400" height="300">
+          <div>
+            <span class="date">2026 年 11 月</span>
+            <h3>时间轴浏览模式上线，长相册查找更快</h3>
+            <p>针对照片数量超过千张的大型相册，网页版新增了时间轴侧边索引，可按年月快速定位，无需一页页向下滚动，同时支持一键跳转到某年某月的全部照片。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=400&q=80" alt="多人协作上传照片到云端相册的场景示意" loading="lazy" width="400" height="300">
+          <div>
+            <span class="date">2026 年 10 月</span>
+            <h3>多人协作相册开放，同学与家人共同维护</h3>
+            <p>相册创建者可邀请其他成员加入，成员上传的照片自动汇入同一相册并标注上传者。毕业纪念册、婚礼现场册这类需要多人供稿的场景，维护成本明显下降。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <img src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=400&q=80" alt="在网页端设置相册分享链接与访问权限的操作画面" loading="lazy" width="400" height="300">
+          <div>
+            <span class="date">2026 年 9 月</span>
+            <h3>分享权限细化，支持仅浏览与限时下载</h3>
+            <p>分享相册时可分别设置是否允许下载、链接有效时长以及是否需要密码。对于只想展示而不希望照片被二次传播的场景，这些选项提供了更灵活的管理方式。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">常见问题</span>
+        <h2 id="faqTitle">关于21网上相册网页版的疑问解答</h2>
+        <p>以下问题整理自日常咨询中最高频的部分，点击问题即可展开查看说明。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">21网上相册网页版需要下载安装吗？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>不需要。21网上相册网页版在浏览器中直接运行，手机、平板和电脑都可以打开使用。若希望把照片从本地批量上传，网页版同样支持拖拽和批量选择文件，操作体验与客户端接近。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">上传后照片会压缩吗？能保留原图吗？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>默认情况下相册会保留上传的原图文件，同时另外生成体积更小的缩略图用于列表展示，因此浏览时加载快，点开大图仍然清晰。如果你在相册设置中开启了“仅保留压缩图”，则用于节省空间，可在相册详情中随时调整。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">分享出去的相册链接安全吗？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>分享链接可以设置有效期限、访问密码以及是否允许下载。取消分享后原链接立即失效。对于包含家庭成员面部信息的私人相册，建议开启密码保护，并定期检查仍在生效的分享记录。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">误删的照片还能找回来吗？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>可以。被删除的照片会先进入回收站，在保留期限内能够原样还原到原来的相册位置。回收站到期后才会被彻底清理，因此发现误删时及时处理即可，不必担心立即丢失。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">手机上拍的照片怎么同步到网页版相册？<span class="arrow" aria-hidden="true">▾</span></button>
+          <div class="faq-a"><p>登录同一个账号后，在手机浏览器中打开21网上相册网页版的上传页面，选择需要同步的照片即可。上传完成后刷新电脑端的相册页面，就能看到新增的照片，并按照拍摄时间自动排序。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ctaTitle">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2 id="ctaTitle">现在打开网页，开始整理你的第一本相册</h2>
+          <p>把散落的照片交给21网上相册网页版：同步、归档、分享一步到位，让值得记住的画面随时可查、随时可看。</p>
+        </div>
+        <div style="display:flex;gap:.7rem;flex-wrap:wrap">
+          <button class="btn btn-primary" id="openModal2" type="button">免费创建相册</button>
+          <button class="btn btn-ghost" id="copyLink" type="button">复制本页链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h4>21网上相册网页版</h4>
+        <p>在线相册制作与云端照片管理服务，支持手机电脑同步、批量上传原图、相册分享与长期备份，帮助个人与家庭把照片整理成真正可回看的相册。</p>
+      </div>
+      <div>
+        <h4>相册功能</h4>
+        <ul>
+          <li><a href="#features">在线相册制作</a></li>
+          <li><a href="#features">手机电脑同步</a></li>
+          <li><a href="#albums">相册模板示例</a></li>
+          <li><a href="#backup">云端照片备份</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>使用指南</h4>
+        <ul>
+          <li><a href="#howto">四步搭建相册</a></li>
+          <li><a href="#faq">常见问题解答</a></li>
+          <li><a href="#news">版本更新动态</a></li>
+          <li><a href="#albums">相册类型筛选</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系与支持</h4>
+        <ul>
+          <li><a href="#top">返回页面顶部</a></li>
+          <li><a href="#faq">获取使用帮助</a></li>
+          <li><a href="#albums">查看相册案例</a></li>
+          <li><a href="#backup">了解安全策略</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 21网上相册网页版 · 在线相册与云相册服务</span>
+      <span>页面内容更新于 2026 年 12 月</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h3 id="modalTitle">开启你的21网上相册网页版</h3>
+    <p>填写常用邮箱即可创建相册账号，登录网页版后即可上传照片、建立分册并生成分享链接。创建过程无需安装客户端。</p>
+    <div class="actions">
+      <button class="btn-plain" id="closeModal" type="button">稍后再说</button>
+      <button class="btn btn-primary" id="confirmModal" type="button">确认创建</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 导航';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰ 导航';
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 相册筛选 + 搜索 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#albumGrid .album-card'));
+  var searchInput = document.getElementById('albumSearch');
+  var noHit = document.getElementById('noHit');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var text = (card.textContent + ' ' + card.getAttribute('data-keywords')).toLowerCase();
+      var matchCat = (currentFilter === 'all' || cat === currentFilter);
+      var matchQuery = (q === '' || text.indexOf(q) > -1);
+      var show = matchCat && matchQuery;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    noHit.classList.toggle('show', visible === 0);
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('on'); });
+      chip.classList.add('on');
+      currentFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var base = parseInt(btn.getAttribute('data-count'), 10);
+      var b = btn.querySelector('b');
+      var on = btn.classList.toggle('on');
+      var val = on ? base + 1 : base;
+      b.textContent = val;
+      showToast(on ? '已点赞这本相册' : '已取消点赞');
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('on');
+      btn.textContent = on ? '★ 已收藏' : '☆ 收藏';
+      showToast(on ? '已加入收藏夹' : '已取消收藏');
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(other){
+        other.classList.remove('open');
+        other.querySelector('.faq-a').style.maxHeight = null;
+        other.querySelector('.faq-q').setAttribute('aria-expanded','false');
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+        q.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 420);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('本页链接已复制到剪贴板');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      showToast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+    }
+  });
+
+  /* 弹窗 */
+  var modal = document.getElementById('modal');
+  function openModal(){
+    modal.classList.add('show');
+    modal.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(){
+    modal.classList.remove('show');
+    modal.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('openModal').addEventListener('click', openModal);
+  document.getElementById('openModal2').addEventListener('click', openModal);
+  document.getElementById('closeModal').addEventListener('click', closeModal);
+  document.getElementById('confirmModal').addEventListener('click', function(){
+    closeModal();
+    showToast('相册创建入口已开启，请查收邮箱指引');
+  });
+  modal.addEventListener('click', function(e){
+    if(e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modal.classList.contains('show')) closeModal();
+  });
+
+  /* 导航高亮 */
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.main-nav a'));
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          navLinks.forEach(function(l){
+            l.classList.toggle('active', l.getAttribute('href') === '#' + en.target.id);
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
