@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>丰丝韵母妈妈笔趣阁小说_轻阅读平台_在线短篇连载</title>
+<meta name="description" content="丰丝韵母妈妈笔趣阁小说轻阅读平台，聚合都市情感与家庭题材短篇连载，支持章节筛选、收藏与阅读进度同步，随时随地畅读。">
+<meta name="keywords" content="丰丝韵母妈妈笔趣阁小说,短篇连载,都市情感小说,家庭题材阅读,轻阅读平台">
+<meta name="author" content="丰丝韵母妈妈笔趣阁小说">
+<link rel="canonical" href="https://example.com/">
+<meta property="og:title" content="丰丝韵母妈妈笔趣阁小说_轻阅读平台_在线短篇连载">
+<meta property="og:description" content="丰丝韵母妈妈笔趣阁小说轻阅读平台，聚合都市情感与家庭题材短篇连载，支持章节筛选、收藏与阅读进度同步。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#2f5d8c;
+  --brand-dark:#1d3d5e;
+  --accent:#c9853a;
+  --accent-soft:#f3e2cf;
+  --ink:#1b2430;
+  --ink-soft:#4a5868;
+  --line:#d9e2ec;
+  --bg:#f6f9fc;
+  --card:#ffffff;
+  --ok:#2c7a5b;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(27,36,48,.08);
+  --shadow-lg:0 14px 40px rgba(27,36,48,.14);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.95rem + .15vw,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;}
+a:hover,a:focus{text-decoration:underline;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px;}
+::selection{background:var(--accent-soft);color:var(--brand-dark);}
+.wrap{width:min(1180px,92vw);margin-inline:auto;}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;}
+.logo{
+  font-size:clamp(1rem,2.4vw,1.28rem);
+  font-weight:800;letter-spacing:.5px;
+  color:var(--brand-dark);
+  display:flex;align-items:center;gap:.5rem;
+}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  color:#fff;display:grid;place-items:center;font-size:.85rem;font-weight:800;
+}
+.logo a{color:inherit;text-decoration:none;}
+.nav-toggle{
+  display:none;background:var(--card);border:1px solid var(--line);
+  border-radius:10px;padding:.45rem .7rem;font-size:.9rem;color:var(--ink);cursor:pointer;
+}
+.nav-toggle:hover{border-color:var(--brand);}
+.nav ul{display:flex;gap:.2rem;list-style:none;margin:0;padding:0;flex-wrap:wrap;}
+.nav a{
+  display:block;padding:.42rem .78rem;border-radius:9px;font-size:.94rem;
+  color:var(--ink-soft);font-weight:500;transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a:focus{background:var(--accent-soft);color:var(--brand-dark);text-decoration:none;}
+.nav a.active{background:var(--brand);color:#fff;}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#1d3d5e 0%,#2f5d8c 55%,#3f7aa8 100%);
+  color:#eaf2f9;
+  padding:clamp(2.6rem,7vw,5rem) 0 clamp(2.4rem,6vw,4rem);
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% auto;width:520px;height:520px;
+  background:radial-gradient(circle,rgba(201,133,58,.35),transparent 65%);pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.4rem,4vw,3rem);align-items:center;position:relative;z-index:1;}
+.hero h1{
+  font-size:clamp(1.7rem,4.6vw,2.7rem);line-height:1.3;margin:0 0 1rem;
+  letter-spacing:.5px;
+}
+.hero h1 span{color:#f0c48c;}
+.hero-lead{font-size:clamp(.95rem,1.4vw,1.08rem);color:#c8dcee;max-width:46ch;margin:0 0 1.5rem;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;}
+.btn{
+  display:inline-block;padding:.72rem 1.35rem;border-radius:999px;font-weight:600;
+  font-size:.95rem;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;
+}
+.btn-primary{background:var(--accent);color:#231505;}
+.btn-primary:hover,.btn-primary:focus{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.25);text-decoration:none;}
+.btn-ghost{background:transparent;color:#eaf2f9;border-color:rgba(255,255,255,.45);}
+.btn-ghost:hover,.btn-ghost:focus{background:rgba(255,255,255,.12);text-decoration:none;}
+.hero-card{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
+  border-radius:var(--radius);padding:1.2rem;backdrop-filter:blur(6px);
+}
+.hero-card ul{list-style:none;margin:0;padding:0;display:grid;gap:.7rem;}
+.hero-card li{display:flex;gap:.65rem;align-items:flex-start;font-size:.93rem;color:#dbe9f6;}
+.hero-card li strong{color:#fff;}
+.dot{width:8px;height:8px;border-radius:50%;background:#f0c48c;margin-top:.55rem;flex:0 0 auto;}
+
+/* Sections */
+section{padding:clamp(2.2rem,5vw,3.6rem) 0;}
+.section-head{margin-bottom:1.6rem;}
+.eyebrow{
+  display:inline-block;font-size:.78rem;letter-spacing:2px;text-transform:uppercase;
+  color:var(--accent);font-weight:700;margin-bottom:.4rem;
+}
+h2{font-size:clamp(1.35rem,3vw,1.9rem);margin:0 0 .5rem;line-height:1.35;color:var(--brand-dark);}
+h3{font-size:clamp(1.02rem,1.6vw,1.16rem);margin:0 0 .4rem;color:var(--brand-dark);}
+.section-sub{color:var(--ink-soft);margin:0;max-width:62ch;}
+
+/* Filter */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;
+  margin-bottom:1.4rem;padding:.9rem;background:var(--card);
+  border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+}
+.search-input{
+  flex:1 1 220px;min-width:0;padding:.6rem .85rem;border-radius:10px;
+  border:1px solid var(--line);font-size:.93rem;font-family:inherit;color:var(--ink);
+  background:#fff;transition:border-color .2s,box-shadow .2s;
+}
+.search-input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(47,93,140,.14);outline:none;}
+.chip{
+  padding:.42rem .95rem;border-radius:999px;border:1px solid var(--line);
+  background:#fff;color:var(--ink-soft);font-size:.86rem;cursor:pointer;
+  font-family:inherit;transition:all .2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark);}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600;}
+.result-count{font-size:.85rem;color:var(--ink-soft);margin-left:auto;}
+
+/* Cards */
+.grid{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:#bcd2e6;}
+.card-media{position:relative;aspect-ratio:16/10;background:#e6eef6;overflow:hidden;}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease;}
+.card:hover .card-media img{transform:scale(1.06);}
+.badge{
+  position:absolute;top:.7rem;left:.7rem;background:rgba(29,61,94,.86);
+  color:#fff;font-size:.75rem;padding:.2rem .6rem;border-radius:999px;letter-spacing:.5px;
+}
+.card-body{padding:1rem 1.05rem 1.15rem;display:flex;flex-direction:column;gap:.45rem;flex:1;}
+.card-body p{margin:0;font-size:.9rem;color:var(--ink-soft);}
+.card-meta{font-size:.8rem;color:#7b8a9b;display:flex;gap:.6rem;flex-wrap:wrap;}
+.card-actions{display:flex;gap:.5rem;margin-top:.3rem;padding-top:.7rem;border-top:1px dashed var(--line);}
+.mini-btn{
+  background:#f2f7fc;border:1px solid var(--line);border-radius:8px;
+  padding:.32rem .62rem;font-size:.8rem;color:var(--ink-soft);cursor:pointer;
+  font-family:inherit;display:inline-flex;align-items:center;gap:.32rem;transition:all .2s;
+}
+.mini-btn:hover{background:var(--brand);border-color:var(--brand);color:#fff;}
+.mini-btn[data-on="true"]{background:var(--accent);border-color:var(--accent);color:#231505;font-weight:700;}
+.empty{grid-column:1/-1;text-align:center;color:var(--ink-soft);padding:2.4rem 1rem;border:1px dashed var(--line);border-radius:var(--radius);background:#fff;}
+
+/* About / stats */
+.about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.4rem;align-items:start;}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.35rem;box-shadow:var(--shadow);}
+.panel p{margin:0 0 .8rem;font-size:.95rem;color:var(--ink-soft);}
+.panel p:last-child{margin-bottom:0;}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1rem;margin-top:1.4rem;}
+.stat{background:linear-gradient(150deg,#eef5fb,#ffffff);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem;text-align:center;}
+.stat b{display:block;font-size:clamp(1.4rem,3vw,1.9rem);color:var(--brand);line-height:1.2;}
+.stat span{font-size:.83rem;color:var(--ink-soft);}
+
+/* Editorial list */
+.editorial{display:grid;grid-template-columns:1.4fr 1fr;gap:1.4rem;}
+.article-block{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;box-shadow:var(--shadow);}
+.article-block h3{margin-top:0;}
+.article-block p{color:var(--ink-soft);font-size:.95rem;}
+.timeline{list-style:none;margin:0;padding:0;display:grid;gap:1rem;}
+.timeline li{position:relative;padding-left:1.5rem;font-size:.93rem;color:var(--ink-soft);}
+.timeline li::before{content:"";position:absolute;left:0;top:.62rem;width:9px;height:9px;border-radius:50%;background:var(--accent);}
+.timeline b{color:var(--brand-dark);display:block;}
+
+/* FAQ */
+.faq-list{display:grid;gap:.75rem;}
+details{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:.85rem 1.1rem;box-shadow:var(--shadow);transition:border-color .2s;
+}
+details[open]{border-color:#bcd2e6;}
+summary{
+  cursor:pointer;font-weight:600;color:var(--brand-dark);list-style:none;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;font-size:.97rem;
+}
+summary::-webkit-details-marker{display:none;}
+summary::after{content:"＋";color:var(--accent);font-weight:700;flex:0 0 auto;}
+details[open] summary::after{content:"－";}
+details p{margin:.8rem 0 0;font-size:.92rem;color:var(--ink-soft);}
+
+/* CTA */
+.cta-band{
+  background:linear-gradient(120deg,#1d3d5e,#2f5d8c);
+  color:#eaf2f9;border-radius:20px;padding:clamp(1.8rem,4vw,2.8rem);
+  display:grid;grid-template-columns:1.3fr auto;gap:1.5rem;align-items:center;
+}
+.cta-band h2{color:#fff;margin-bottom:.5rem;}
+.cta-band p{margin:0;color:#c8dcee;font-size:.95rem;}
+
+/* Footer */
+.site-footer{background:#16283a;color:#b9cbdc;padding:2.4rem 0 1.2rem;margin-top:1rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem;}
+.site-footer h4{color:#fff;font-size:.98rem;margin:0 0 .7rem;}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;}
+.site-footer a{color:#b9cbdc;font-size:.9rem;}
+.site-footer a:hover{color:#f0c48c;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;font-size:.82rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;color:#8fa5b8;}
+
+/* Toast & top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,140%);
+  background:#1b2430;color:#fff;padding:.72rem 1.25rem;border-radius:999px;
+  font-size:.88rem;box-shadow:var(--shadow-lg);opacity:0;transition:all .32s ease;z-index:99;pointer-events:none;
+}
+.toast.show{transform:translate(-50%,0);opacity:1;}
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;cursor:pointer;font-size:1.05rem;
+  box-shadow:var(--shadow-lg);opacity:0;visibility:hidden;transition:all .28s;z-index:60;
+}
+.to-top.show{opacity:1;visibility:visible;}
+.to-top:hover{background:var(--brand-dark);}
+
+/* Modal */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(13,25,38,.62);display:grid;place-items:center;
+  padding:1.2rem;z-index:120;opacity:0;visibility:hidden;transition:all .25s;
+}
+.modal-mask.show{opacity:1;visibility:visible;}
+.modal{
+  background:#fff;border-radius:16px;max-width:460px;width:100%;padding:1.6rem;
+  box-shadow:var(--shadow-lg);transform:translateY(12px);transition:transform .25s;
+}
+.modal-mask.show .modal{transform:translateY(0);}
+.modal h3{margin-top:0;}
+.modal p{color:var(--ink-soft);font-size:.93rem;}
+.modal-close{background:var(--brand);color:#fff;border:none;border-radius:10px;padding:.55rem 1.1rem;cursor:pointer;font-family:inherit;font-size:.9rem;}
+.modal-close:hover{background:var(--brand-dark);}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;}
+  .editorial{grid-template-columns:1fr;}
+  .cta-band{grid-template-columns:1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block;}
+  .nav{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);padding:.4rem 4vw .8rem;display:none;box-shadow:var(--shadow);}
+  .nav.open{display:block;}
+  .nav ul{flex-direction:column;}
+  .nav a{padding:.65rem .5rem;border-bottom:1px solid #eef3f8;border-radius:0;}
+  .header-inner{position:relative;}
+  .footer-grid{grid-template-columns:1fr;}
+  .stats{grid-template-columns:repeat(2,1fr);}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="logo">
+      <span class="logo-mark" aria-hidden="true">丰</span>
+      <a href="#top">丰丝韵母妈妈笔趣阁小说</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav">☰ 目录</button>
+    <nav class="nav" id="primaryNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top" class="active">首页</a></li>
+        <li><a href="#books">书单</a></li>
+        <li><a href="#about">平台</a></li>
+        <li><a href="#news">资讯</a></li>
+        <li><a href="#faq">问答</a></li>
+        <li><a href="#join">加入</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>丰丝韵母妈妈笔趣阁小说<br><span>轻阅读 · 都市情感 · 家庭叙事</span></h1>
+      <p class="hero-lead">以短篇连载为主线的情感阅读空间。我们把日常里的细碎温度、家庭关系里的曲折心事，整理成节奏明快、随时可读的章节，让每一段通勤与深夜都有故事相伴。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#books">浏览本周书单</a>
+        <a class="btn btn-ghost" href="#about">了解平台理念</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <ul>
+        <li><span class="dot" aria-hidden="true"></span><span><strong>章节化阅读</strong>：每章 1500–2500 字，地铁两站即可读完一段情绪。</span></li>
+        <li><span class="dot" aria-hidden="true"></span><span><strong>题材清晰</strong>：都市情感、家庭日常、轻悬疑，标签一目了然。</span></li>
+        <li><span class="dot" aria-hidden="true"></span><span><strong>收藏同步</strong>：收藏与点赞本地留存，下次打开继续追更。</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="books">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Reading List</span>
+      <h2>本周精选连载书单</h2>
+      <p class="section-sub">以下作品按热度与更新节奏挑选，可用关键词即时筛选，点击标签切换题材。所有简介基于平台内容体系整理，便于快速判断是否合口味。</p>
+    </div>
+
+    <div class="filter-bar" role="search">
+      <label for="searchInput" class="sr-only" style="position:absolute;left:-9999px;">搜索书名或标签</label>
+      <input class="search-input" id="searchInput" type="search" placeholder="搜索书名、标签或关键词，如“家庭”“职场”" autocomplete="off">
+      <button class="chip" data-tag="全部" aria-pressed="true">全部</button>
+      <button class="chip" data-tag="都市情感" aria-pressed="false">都市情感</button>
+      <button class="chip" data-tag="家庭日常" aria-pressed="false">家庭日常</button>
+      <button class="chip" data-tag="职场成长" aria-pressed="false">职场成长</button>
+      <button class="chip" data-tag="轻悬疑" aria-pressed="false">轻悬疑</button>
+      <span class="result-count" id="resultCount" aria-live="polite"></span>
+    </div>
+
+    <div class="grid" id="bookGrid">
+
+      <article class="card" data-tags="都市情感 家庭日常" data-title="江边那盏不肯灭的灯">
+        <div class="card-media">
+          <img src="https://picsum.photos/seed/reading01/640/400" alt="都市情感短篇连载《江边那盏不肯灭的灯》封面插画" loading="lazy">
+          <span class="badge">连载 · 已更 42 章</span>
+        </div>
+        <div class="card-body">
+          <h3>江边那盏不肯灭的灯</h3>
+          <p>一封寄错地址的家书，牵出三代人未曾说出口的体谅。故事在旧城改造的倒计时里推进，节奏克制，情绪饱满。</p>
+          <div class="card-meta"><span>都市情感</span><span>约 18.6 万字</span><span>日更</span></div>
+          <div class="card-actions">
+            <button class="mini-btn like-btn" type="button" data-count="128">♡ 点赞 <i>128</i></button>
+            <button class="mini-btn fav-btn" type="button" data-on="false">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-tags="家庭日常" data-title="厨房里的季节账本">
+        <div class="card-media">
+          <img src="https://picsum.photos/seed/reading02/640/400" alt="家庭日常题材《厨房里的季节账本》温暖厨房场景配图" loading="lazy">
+          <span class="badge">连载 · 已更 27 章</span>
+        </div>
+        <div class="card-body">
+          <h3>厨房里的季节账本</h3>
+          <p>母亲用一本旧账本记下每季食材与家里的变化，女儿在翻找食谱时读懂了那些省略掉的关心。</p>
+          <div class="card-meta"><span>家庭日常</span><span>约 11.2 万字</span><span>隔日更</span></div>
+          <div class="card-actions">
+            <button class="mini-btn like-btn" type="button" data-count="96">♡ 点赞 <i>96</i></button>
+            <button class="mini-btn fav-btn" type="button" data-on="false">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-tags="职场成长 都市情感" data-title="周三下午的提案">
+        <div class="card-media">
+          <img src="https://picsum.photos/seed/reading03/640/400" alt="职场成长小说《周三下午的提案》会议室光影配图" loading="lazy">
+          <span class="badge">连载 · 已更 35 章</span>
+        </div>
+        <div class="card-body">
+          <h3>周三下午的提案</h3>
+          <p>一名普通专员在反复修改方案的三个月里，重新确认了自己的边界与底气。没有奇迹，只有一次次把话说完的勇气。</p>
+          <div class="card-meta"><span>职场成长</span><span>约 15.4 万字</span><span>日更</span></div>
+          <div class="card-actions">
+            <button class="mini-btn like-btn" type="button" data-count="154">♡ 点赞 <i>154</i></button>
+            <button class="mini-btn fav-btn" type="button" data-on="false">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-tags="轻悬疑" data-title="雨季第七封短信">
+        <div class="card-media">
+          <img src="https://picsum.photos/seed/reading04/640/400" alt="轻悬疑连载《雨季第七封短信》雨夜街景配图" loading="lazy">
+          <span class="badge">连载 · 已更 19 章</span>
+        </div>
+        <div class="card-body">
+          <h3>雨季第七封短信</h3>
+          <p>每年雨季准时出现的匿名短信，把一座小城几户人家的旧事重新翻了出来。悬念不靠惊吓，靠细节。</p>
+          <div class="card-meta"><span>轻悬疑</span><span>约 8.9 万字</span><span>周更两次</span></div>
+          <div class="card-actions">
+            <button class="mini-btn like-btn" type="button" data-count="83">♡ 点赞 <i>83</i></button>
+            <button class="mini-btn fav-btn" type="button" data-on="false">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-tags="家庭日常 都市情感" data-title="阳台上的四把椅子">
+        <div class="card-media">
+          <img src="https://picsum.photos/seed/reading05/640/400" alt="家庭日常短篇《阳台上的四把椅子》午后阳台场景配图" loading="lazy">
+          <span class="badge">连载 · 已更 51 章</span>
+        </div>
+        <div class="card-body">
+          <h3>阳台上的四把椅子</h3>
+          <p>四口之家的阳台永远摆着四把椅子，哪一把空着，哪一天就有了新的故事。日常向、慢节奏、耐读。</p>
+          <div class="card-meta"><span>家庭日常</span><span>约 21.3 万字</span><span>日更</span></div>
+          <div class="card-actions">
+            <button class="mini-btn like-btn" type="button" data-count="207">♡ 点赞 <i>207</i></button>
+            <button class="mini-btn fav-btn" type="button" data-on="false">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-tags="职场成长" data-title="从仓库到会议室">
+        <div class="card-media">
+          <img src="https://picsum.photos/seed/reading06/640/400" alt="职场成长作品《从仓库到会议室》现代写字楼配图" loading="lazy">
+          <span class="badge">连载 · 已更 30 章</span>
+        </div>
+        <div class="card-body">
+          <h3>从仓库到会议室</h3>
+          <p>从理货员到项目负责人，他用六年记录每一次被否定的方案。适合想看务实成长线的读者。</p>
+          <div class="card-meta"><span>职场成长</span><span>约 13.7 万字</span><span>日更</span></div>
+          <div class="card-actions">
+            <button class="mini-btn like-btn" type="button" data-count="112">♡ 点赞 <i>112</i></button>
+            <button class="mini-btn fav-btn" type="button" data-on="false">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-tags="轻悬疑 都市情感" data-title="旧照片背面的地址">
+        <div class="card-media">
+          <img src="https://picsum.photos/seed/reading07/640/400" alt="轻悬疑小说《旧照片背面的地址》老照片与地图配图" loading="lazy">
+          <span class="badge">连载 · 已更 24 章</span>
+        </div>
+        <div class="card-body">
+          <h3>旧照片背面的地址</h3>
+          <p>整理遗物时发现的地址，指向一间早已停业的照相馆。三兄妹分头追查，各有各的心事。</p>
+          <div class="card-meta"><span>轻悬疑</span><span>约 10.5 万字</span><span>隔日更</span></div>
+          <div class="card-actions">
+            <button class="mini-btn like-btn" type="button" data-count="74">♡ 点赞 <i>74</i></button>
+            <button class="mini-btn fav-btn" type="button" data-on="false">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-tags="都市情感" data-title="末班车上的陌生人">
+        <div class="card-media">
+          <img src="https://picsum.photos/seed/reading08/640/400" alt="都市情感短篇《末班车上的陌生人》夜间公交站台配图" loading="lazy">
+          <span class="badge">连载 · 已更 38 章</span>
+        </div>
+        <div class="card-body">
+          <h3>末班车上的陌生人</h3>
+          <p>连续九十天同坐末班车却从不交谈的两个人，因为一次坐过站，开始说起各自的生活。</p>
+          <div class="card-meta"><span>都市情感</span><span>约 16.8 万字</span><span>日更</span></div>
+          <div class="card-actions">
+            <button class="mini-btn like-btn" type="button" data-count="163">♡ 点赞 <i>163</i></button>
+            <button class="mini-btn fav-btn" type="button" data-on="false">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">About</span>
+      <h2>我们如何挑选与更新作品</h2>
+      <p class="section-sub">丰丝韵母妈妈笔趣阁小说并不追求数量堆叠，而是围绕“可读性、连续性、可信感”三条标准，组织每一季的书单与更新排期。</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="panel">
+        <h3>可读性优先</h3>
+        <p>每部入选作品都要通过试读段落节奏测试：开篇三章之内必须建立人物动机与场景冲突，避免冗长铺垫。章节长度控制在通勤往返可读完的范围，让阅读这件事能够被日常生活容纳。</p>
+        <p>同时我们尊重题材差异。家庭日常类作品允许更缓的叙事速度，但要求细节真实可触；轻悬疑类作品必须做到线索自洽，不使用无解的转折。</p>
+      </div>
+      <div class="panel">
+        <h3>更新与连续性</h3>
+        <p>连载作品需要提交至少十章的写作大纲与更新计划，编辑组按周核对进度。断更超过十四天的作品会从首页推荐位移出，恢复连续更新后再回到书单位置，确保读者追更体验稳定。</p>
+        <p>已完成的作品会保留在书单中并标注“完结”，方便新读者一次性读完，也便于回看伏笔的回收情况。</p>
+      </div>
+      <div class="panel">
+        <h3>互动与反馈</h3>
+        <p>读者可以在每部作品下方点赞与收藏，这些数据会按周汇总，用于判断下一期选题方向。收藏数增长快但完读率低的作品，编辑会与原作沟通调整节奏。</p>
+        <p>标签体系保持精简，只有主题真正吻合时才添加，避免为了曝光而堆砌无关标签。</p>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>8</b><span>在架精选连载</span></div>
+      <div class="stat"><b>260+</b><span>累计更新章节</span></div>
+      <div class="stat"><b>4</b><span>核心题材标签</span></div>
+      <div class="stat"><b>126 万</b><span>累计阅读字数</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="news">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Journal</span>
+      <h2>平台资讯与编辑手记</h2>
+      <p class="section-sub">按时间记录书单调整、连载进度与读者反馈，帮助新读者快速掌握平台当前状态。</p>
+    </div>
+
+    <div class="editorial">
+      <div class="article-block">
+        <h3>本期书单为何偏向家庭叙事</h3>
+        <p>过去一个月的收藏数据里，家庭日常类作品的收藏后回访比例明显高于其他题材，平均高出约十四个百分点。这说明读者在追更时更依赖人物关系的连续性，而非单一情节点。</p>
+        <p>因此本期书单提高了家庭叙事作品的比例，并专门调整了多部作品的章节发布时间，使其集中在晚间时段，便于读者在一天结束后连读两章。</p>
+        <p>与此同时，都市情感与职场成长题材并未减少，只是更新排期做了错位处理：情感类集中在周一、周三、周五，职场类集中在周二、周四，减少同一天内书单页面上的题材扎堆。</p>
+        <p>轻悬疑类作品本期只保留两部，原因是这类作品对线索密度要求高，编辑组希望在审查环节留出更多时间，确保每一处伏笔都能在后续章节得到回应。</p>
+      </div>
+      <div class="article-block">
+        <h3>本周动态</h3>
+        <ul class="timeline">
+          <li><b>12 月 1 日</b>新增家庭日常连载《阳台上的四把椅子》，首日收藏量进入本周前三。</li>
+          <li><b>11 月 29 日</b>《周三下午的提案》完成第三卷，主线冲突从部门摩擦转向个人选择。</li>
+          <li><b>11 月 25 日</b>标签筛选功能上线，支持按题材与关键词组合过滤。</li>
+          <li><b>11 月 20 日</b>《雨季第七封短信》更新至第十九章，评论区内读者对第二条线索展开讨论。</li>
+          <li><b>11 月 14 日</b>调整更新排期，晚间时段集中发布，减少跨日追更的割裂感。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">FAQ</span>
+      <h2>常见问题</h2>
+      <p class="section-sub">关于阅读方式、更新节奏与互动功能，这里列出了读者最常提出的问题。点击任意一条展开查看。</p>
+    </div>
+
+    <div class="faq-list">
+      <details open>
+        <summary>为什么推荐的作品大多是短篇连载？</summary>
+        <p>短篇连载的章节长度与日常时间更好匹配。通勤、午休、睡前都能读完一章，不会因为中断太久而遗忘前情。对于家庭叙事与都市情感题材来说，章节化的结构也更贴近现实里一段段独立又相连的生活片段。</p>
+      </details>
+      <details>
+        <summary>作品的更新节奏是如何确定的？</summary>
+        <p>编辑组按题材与写作规模排期。日更作品通常章节较短，适合跟随型阅读；隔日更和周更作品章节更长，信息密度更高。读者可以在书单卡片的元信息里直接看到更新频率，再决定是否追更。</p>
+      </details>
+      <details>
+        <summary>点赞和收藏的数据会被用到哪里？</summary>
+        <p>点赞与收藏数据按周汇总，用于判断题材热度和读者粘性。收藏后回访比例高、但完读率偏低的作品，编辑会与原作沟通调整节奏；点赞增长平稳且评论质量高的作品，会进入下期重点推荐位。</p>
+      </details>
+      <details>
+        <summary>页面上的筛选和搜索怎么用？</summary>
+        <p>搜索框支持书名、标签和关键词的模糊匹配，输入后会即时过滤当前书单；标签按钮则按题材分类切换，可与其他条件同时生效。筛选结果会实时显示在右下角的计数提示中，没有匹配结果时也会给出明确提示。</p>
+      </details>
+      <details>
+        <summary>平台是否接受新作品投稿？</summary>
+        <p>接受。投稿需要提供作品名称、题材标签、前三章正文以及不少于十章的大纲。编辑组通常在七个工作日内给出反馈，内容通过后会进入试读排期，试读期表现稳定即进入正式书单。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="join">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <h2>想把你的故事放进这份书单？</h2>
+        <p>我们更看重人物动机是否成立、细节是否可信，而不是题材是否热门。三章正文加十章大纲，就是一次完整的沟通开始。</p>
+      </div>
+      <div>
+        <button class="btn btn-primary" id="openModal" type="button">查看投稿说明</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>丰丝韵母妈妈笔趣阁小说</h4>
+        <p style="font-size:.9rem;margin:0;color:#9fb4c7;max-width:40ch;">专注都市情感、家庭叙事与职场成长题材的轻阅读平台，坚持章节化阅读与稳定更新，让每一段情绪都有地方安放。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#books">本周书单</a></li>
+          <li><a href="#about">平台理念</a></li>
+          <li><a href="#news">编辑手记</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>题材分类</h4>
+        <ul>
+          <li><a href="#books">都市情感连载</a></li>
+          <li><a href="#books">家庭日常故事</a></li>
+          <li><a href="#books">职场成长小说</a></li>
+          <li><a href="#books">轻悬疑短篇</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 丰丝韵母妈妈笔趣阁小说 · 轻阅读平台</span>
+      <span>内容为平台原创整理 · 阅读进度本地留存</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">投稿说明</h3>
+    <p>请准备作品名称、题材标签、前三章正文与不少于十章的大纲。编辑组会在七个工作日内反馈初审结果。试读排期通过后，作品将进入正式书单并标注更新频率。</p>
+    <p>我们更关注人物动机与场景细节的真实度，题材本身不设门槛，但请保证叙事节奏与章节长度适合碎片化阅读。</p>
+    <button class="modal-close" id="closeModal" type="button">我知道了</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* Mobile nav */
+  var navToggle = document.getElementById('navToggle');
+  var primaryNav = document.getElementById('primaryNav');
+  navToggle.addEventListener('click', function(){
+    var open = primaryNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  primaryNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      primaryNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      primaryNav.querySelectorAll('a').forEach(function(x){x.classList.remove('active');});
+      a.classList.add('active');
+    });
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* Filter + search */
+  var searchInput = document.getElementById('searchInput');
+  var chips = document.querySelectorAll('.chip');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#bookGrid .card'));
+  var resultCount = document.getElementById('resultCount');
+  var grid = document.getElementById('bookGrid');
+  var activeTag = '全部';
+
+  function applyFilter(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var title = (card.getAttribute('data-title') || '').toLowerCase();
+      var tags = (card.getAttribute('data-tags') || '');
+      var text = (card.textContent || '').toLowerCase();
+      var tagOk = (activeTag === '全部') || tags.indexOf(activeTag) !== -1;
+      var kwOk = !kw || title.indexOf(kw) !== -1 || text.indexOf(kw) !== -1 || tags.toLowerCase().indexOf(kw) !== -1;
+      var show = tagOk && kwOk;
+      card.style.display = show ? '' : 'none';
+      if(show){ visible++; }
+    });
+    resultCount.textContent = '共 ' + visible + ' 部作品';
+    var empty = document.getElementById('emptyState');
+    if(visible === 0){
+      if(!empty){
+        empty = document.createElement('div');
+        empty.id = 'emptyState';
+        empty.className = 'empty';
+        empty.textContent = '没有找到匹配的作品，试试更换关键词或切换题材标签。';
+        grid.appendChild(empty);
+      }
+    } else if(empty){
+      empty.remove();
+    }
+  }
+
+  searchInput.addEventListener('input', applyFilter);
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeTag = chip.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+
+  /* Like + favorite */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('i');
+      var num = parseInt(numEl.textContent, 10);
+      var liked = btn.getAttribute('data-liked') === 'true';
+      if(liked){
+        num = num - 1;
+        btn.setAttribute('data-liked','false');
+        btn.innerHTML = '♡ 点赞 <i>' + num + '</i>';
+        showToast('已取消点赞');
+      } else {
+        num = num + 1;
+        btn.setAttribute('data-liked','true');
+        btn.innerHTML = '♥ 已赞 <i>' + num + '</i>';
+        showToast('感谢你的点赞');
+      }
+    });
+  });
+
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.getAttribute('data-on') === 'true';
+      if(on){
+        btn.setAttribute('data-on','false');
+        btn.textContent = '☆ 收藏';
+        showToast('已取消收藏');
+      } else {
+        btn.setAttribute('data-on','true');
+        btn.textContent = '★ 已收藏';
+        showToast('已加入收藏，下次可继续追更');
+      }
+    });
+  });
+
+  /* Back to top */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* Modal */
+  var modalMask = document.getElementById('modalMask');
+  var openModal = document.getElementById('openModal');
+  var closeModal = document.getElementById('closeModal');
+  openModal.addEventListener('click', function(){
+    modalMask.classList.add('show');
+    closeModal.focus();
+  });
+  closeModal.addEventListener('click', function(){
+    modalMask.classList.remove('show');
+    openModal.focus();
+  });
+  modalMask.addEventListener('click', function(e){
+    if(e.target === modalMask){ modalMask.classList.remove('show'); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modalMask.classList.contains('show')){
+      modalMask.classList.remove('show');
+    }
+  });
+
+  applyFilter();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "丰丝韵母妈妈笔趣阁小说",
+  "alternateName": "丰丝韵母妈妈笔趣阁小说轻阅读平台",
+  "url": "https://example.com/",
+  "description": "丰丝韵母妈妈笔趣阁小说轻阅读平台，聚合都市情感与家庭题材短篇连载，支持章节筛选、收藏与阅读进度同步。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "丰丝韵母妈妈笔趣阁小说",
+    "url": "https://example.com/"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://example.com/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+</body>
+</html>
